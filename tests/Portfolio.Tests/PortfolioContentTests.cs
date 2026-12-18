@@ -66,11 +66,23 @@ public class PortfolioContentTests
     }
 
     [Fact]
-    public void Curriculo_ArquivoExisteNoSite()
+    public void CurriculoEFoto_ArquivosExistemNoSite()
     {
-        var resumeUrl = Load().Profile.ResumeUrl;
+        var profile = Load().Profile;
         var wwwroot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "Portfolio", "wwwroot"));
 
-        Assert.True(File.Exists(Path.Combine(wwwroot, resumeUrl)), $"Arquivo não encontrado: {resumeUrl}");
+        foreach (var file in new[] { profile.ResumeUrl, profile.PhotoUrl })
+        {
+            Assert.True(File.Exists(Path.Combine(wwwroot, file)), $"Arquivo não encontrado: {file}");
+        }
+    }
+
+    [Fact]
+    public void ProjetoOnline_TemLinkDaDemoPrimeiro()
+    {
+        foreach (var project in Load().Projects.Where(p => p.Live))
+        {
+            Assert.Contains("online", project.Links[0].Label, StringComparison.OrdinalIgnoreCase);
+        }
     }
 }

@@ -10,6 +10,7 @@
     "linkedIn": "https://www.linkedin.com/in/fernando-lirio-m",
     "gitHub": "https://github.com/FernandoLirio",
     "resumeUrl": "curriculo/Curriculo_Fernando_Lirio_Melo.pdf",
+    "photoUrl": "img/fernando.jpg",
     "highlights": [
       { "value": "7+", "label": "anos em TI" },
       { "value": "C#/.NET", "label": "customização de ERP em produção" },
@@ -34,10 +35,11 @@
         { "value": "100%", "label": "fidelidade às fontes" }
       ],
       "links": [
-        { "label": "Testar online", "url": "https://chatbotreformatributaria-okif7eetbquhdyfkdgkv28.streamlit.app/" },
+        { "label": "Testar o chatbot online", "url": "https://chatbotreformatributaria-okif7eetbquhdyfkdgkv28.streamlit.app/" },
         { "label": "Código", "url": "https://github.com/FernandoLirio/chatbot_reforma_tributaria" }
       ],
-      "featured": true
+      "featured": true,
+      "live": true
     },
     {
       "title": "Futebol e dados",

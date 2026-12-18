@@ -1,6 +1,12 @@
 <article class="project-card @(Project.Featured ? "featured" : "")">
     <div class="project-body">
-        <p class="project-category">@Project.Category</p>
+        <p class="project-category">
+            @Project.Category
+            @if (Project.Live)
+            {
+                <span class="live-badge"><span class="status-dot" aria-hidden="true"></span> Online</span>
+            }
+        </p>
         <h3>@Project.Title</h3>
         <p class="project-summary">@Project.Summary</p>
 
@@ -24,9 +30,11 @@
         @if (Project.Links.Count > 0)
         {
             <div class="project-links">
-                @foreach (var link in Project.Links)
+                @foreach (var (link, index) in Project.Links.Select((l, i) => (l, i)))
                 {
-                    <a href="@link.Url" target="_blank" rel="noopener">@link.Label <Icon Name="arrow" Size="16" /></a>
+                    @* No projeto online, o primeiro link (a demo) vira botão. *@
+                    <a class="@(Project.Live && index == 0 ? "btn btn-primary" : null)"
+                       href="@link.Url" target="_blank" rel="noopener">@link.Label <Icon Name="arrow" Size="16" /></a>
                 }
             </div>
         }

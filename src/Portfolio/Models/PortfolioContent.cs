@@ -22,6 +22,7 @@ public sealed record Profile(
     string LinkedIn,
     string GitHub,
     string ResumeUrl,
+    string PhotoUrl,
     IReadOnlyList<Metric> Highlights);
 
 public sealed record Metric(string Value, string Label);
@@ -36,7 +37,8 @@ public sealed record Project(
     IReadOnlyList<string> Stack,
     IReadOnlyList<Metric> Metrics,
     IReadOnlyList<Link> Links,
-    bool Featured = false);
+    bool Featured = false,
+    bool Live = false);
 
 public sealed record Experience(
     string Role,

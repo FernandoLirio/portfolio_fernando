@@ -20,6 +20,8 @@
             </ul>
         </div>
 
+        <div class="hero-visual">
+        <img class="hero-photo" src="@Profile.PhotoUrl" alt="Foto de @Profile.Name" width="804" height="514" />
         <figure class="code-card" aria-label="Resumo em formato de classe C#">
             <div class="code-card-bar" aria-hidden="true">
                 <span></span><span></span><span></span>
@@ -34,6 +36,7 @@
     <span class="k">public bool</span>   Remoto    =&gt; <span class="k">true</span>;
 }</code></pre>
         </figure>
+        </div>
 
         <dl class="highlights">
             @foreach (var metric in Profile.Highlights)
