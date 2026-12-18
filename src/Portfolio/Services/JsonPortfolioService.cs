@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.AspNetCore.Components.WebAssembly.Http;
 using Portfolio.Models;
 
 namespace Portfolio.Services;
@@ -20,7 +21,15 @@ public sealed class JsonPortfolioService(HttpClient http) : IPortfolioService
             return _cache;
         }
 
-        var content = await http.GetFromJsonAsync<PortfolioContent>(ContentPath, JsonOptions, cancellationToken)
+        // NoCache: o navegador confere com o servidor antes de usar a cópia guardada,
+        // então uma atualização do JSON aparece na hora, sem esperar o cache do GitHub Pages.
+        using var request = new HttpRequestMessage(HttpMethod.Get, ContentPath);
+        request.SetBrowserRequestCache(BrowserRequestCache.NoCache);
+
+        using var response = await http.SendAsync(request, cancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var content = await response.Content.ReadFromJsonAsync<PortfolioContent>(JsonOptions, cancellationToken)
             ?? throw new InvalidOperationException($"O arquivo {ContentPath} está vazio.");
 
         _cache = content;

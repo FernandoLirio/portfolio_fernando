@@ -36,6 +36,8 @@ jobs:
       - name: Ajustes para o GitHub Pages
         run: |
           sed -i 's|<base href="/" />|<base href="/${{ github.event.repository.name }}/" />|' release/wwwroot/index.html
+          # Versão no CSS para o navegador não usar o estilo antigo depois de uma atualização.
+          sed -i 's|href="css/app.css"|href="css/app.css?v=${{ github.sha }}"|' release/wwwroot/index.html
           touch release/wwwroot/.nojekyll
           cp release/wwwroot/index.html release/wwwroot/404.html
 
