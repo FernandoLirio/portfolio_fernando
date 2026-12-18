@@ -1,0 +1,157 @@
+{
+  "profile": {
+    "name": "Fernando Lirio Melo",
+    "role": "Desenvolvedor C#/.NET",
+    "headline": "Desenvolvo sistemas que resolvem o problema do cliente, do levantamento de requisitos à entrega em produção.",
+    "summary": "Desenvolvedor C#/.NET com mais de 7 anos em TI. Customizo sistemas ERP, integro aplicações via APIs REST e escrevo SQL para PostgreSQL e SQL Server. A base em suporte técnico e infraestrutura me ajuda a diagnosticar problemas em produção e a conversar com quem usa o sistema. Bacharel em Ciência da Computação e pós-graduado em Ciência de Dados e Inteligência Artificial.",
+    "location": "Guaporé/RS",
+    "availability": "Remoto, híbrido ou presencial · disponível para mudança (Porto Alegre e Santa Catarina)",
+    "email": "fernandoliriom@gmail.com",
+    "linkedIn": "https://www.linkedin.com/in/fernando-lirio-m",
+    "gitHub": "https://github.com/FernandoLirio",
+    "resumeUrl": "curriculo/Curriculo_Fernando_Lirio_Melo.pdf",
+    "highlights": [
+      { "value": "7+", "label": "anos em TI" },
+      { "value": "C#/.NET", "label": "customização de ERP em produção" },
+      { "value": "96%", "label": "de acerto no chatbot RAG que criei" }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Chatbot da Reforma Tributária",
+      "category": "IA · RAG",
+      "summary": "Responde perguntas sobre IBS, CBS e Imposto Seletivo com base no texto da lei, citando o artigo de cada afirmação e com link para a fonte oficial.",
+      "details": [
+        "Ingestão dos textos oficiais (LC 214/2025, EC 132/2023 e material do Ministério da Fazenda), limpos e divididos por artigo em 773 trechos.",
+        "Embeddings com o modelo bge-m3, rodando localmente, e busca vetorial no PostgreSQL com pgvector (índice HNSW).",
+        "O Gemini responde usando só os trechos recuperados e diz quando não encontra base na lei.",
+        "Avaliação própria com 31 perguntas de teste. Comparei busca híbrida e vetorial e mantive a que teve o melhor resultado medido."
+      ],
+      "stack": [ "Python", "PostgreSQL", "pgvector", "Docker", "Gemini", "Streamlit" ],
+      "metrics": [
+        { "value": "96%", "label": "recuperação do artigo certo" },
+        { "value": "96%", "label": "respostas corretas" },
+        { "value": "100%", "label": "fidelidade às fontes" }
+      ],
+      "links": [
+        { "label": "Testar online", "url": "https://chatbotreformatributaria-okif7eetbquhdyfkdgkv28.streamlit.app/" },
+        { "label": "Código", "url": "https://github.com/FernandoLirio/chatbot_reforma_tributaria" }
+      ],
+      "featured": true
+    },
+    {
+      "title": "Futebol e dados",
+      "category": "Análise de dados",
+      "summary": "Análise do Brasileirão Série A de 2003 a 2024 e um painel para a comissão técnica acompanhar a carga de treino dos atletas.",
+      "details": [
+        "Cerca de 8.800 partidas analisadas: vantagem do mando de campo, o efeito dos jogos sem torcida em 2020 e o aproveitamento por rodada.",
+        "Painel em uma única página que compara cada atleta com a própria média das 3 semanas anteriores e aponta quem pede atenção.",
+        "Os dados do painel ficam só no navegador de quem usa."
+      ],
+      "stack": [ "Python", "HTML", "JavaScript", "CSV" ],
+      "metrics": [],
+      "links": [
+        { "label": "Código", "url": "https://github.com/FernandoLirio/analise-futebol" }
+      ]
+    },
+    {
+      "title": "Sistema de Vendas",
+      "category": "C#/.NET",
+      "summary": "Aplicação de vendas com cadastro de produtos e clientes, carrinho, registro de vendas e relatórios por cliente.",
+      "details": [
+        "Modelagem relacional em PostgreSQL com usuários, produtos, vendas e itens de venda.",
+        "Validações de regra de negócio no fechamento da venda."
+      ],
+      "stack": [ "C#", ".NET", "PostgreSQL", "ODBC" ],
+      "metrics": [],
+      "links": [
+        { "label": "Código", "url": "https://github.com/FernandoLirio/SistemadeVendas-DEV" }
+      ]
+    },
+    {
+      "title": "Contador de flexões",
+      "category": "Visão computacional",
+      "summary": "Conta flexões em vídeo estimando a pose do corpo e calculando o ângulo das articulações, com painel em Streamlit.",
+      "details": [],
+      "stack": [ "Python", "Estimativa de pose", "Streamlit" ],
+      "metrics": [],
+      "links": [
+        { "label": "Código", "url": "https://github.com/FernandoLirio/Contador_flexao" }
+      ]
+    },
+    {
+      "title": "Este portfólio",
+      "category": "C#/.NET · Blazor",
+      "summary": "Site feito em Blazor WebAssembly, com conteúdo em JSON, injeção de dependência, testes automatizados e publicação no GitHub Pages via GitHub Actions.",
+      "details": [],
+      "stack": [ "C#", ".NET 10", "Blazor", "xUnit", "GitHub Actions" ],
+      "metrics": [],
+      "links": [
+        { "label": "Código", "url": "https://github.com/FernandoLirio/portfolio_fernando" }
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "role": "Desenvolvedor Júnior",
+      "company": "DevMaster ERP",
+      "period": "mai/2025 – nov/2026",
+      "location": "Guaporé/RS",
+      "highlights": [
+        "Desenvolvi customizações do ERP em C#/.NET, adaptando o sistema ao processo de negócio de cada cliente.",
+        "Implementei integrações via APIs REST entre o ERP e outros sistemas.",
+        "Criei e otimizei consultas SQL em PostgreSQL e SQL Server para análise, validação e correção de dados.",
+        "Levantei requisitos com os clientes e transformei as necessidades em soluções dentro do ERP.",
+        "Escrevi testes unitários, participei de code reviews via pull requests e apoiei os pipelines de CI/CD.",
+        "Prestei suporte N2 remoto a clientes de todo o Brasil."
+      ],
+      "stack": [ "C#", ".NET", "APIs REST", "PostgreSQL", "SQL Server", "Git", "CI/CD" ]
+    },
+    {
+      "role": "Suporte Técnico",
+      "company": "Nicola Veículos",
+      "period": "nov/2024 – abr/2025",
+      "location": "Santiago/RS",
+      "highlights": [
+        "Suporte aos usuários do ERP Linx Apollo, diagnóstico de conectividade e manutenção de hardware.",
+        "Monitoramento de rede com NetScan, atendimento remoto e relatórios técnicos em Excel."
+      ],
+      "stack": [ "Linx Apollo", "Redes", "Excel" ]
+    },
+    {
+      "role": "Suporte Técnico",
+      "company": "Exército Brasileiro",
+      "period": "fev/2019 – fev/2024",
+      "location": "Santiago/RS",
+      "highlights": [
+        "Atividades de desenvolvimento em C# e suporte a usuários em hardware, software e sistemas operacionais.",
+        "Administração de redes e servidores; instalação e configuração de roteadores, switches e equipamentos de rede."
+      ],
+      "stack": [ "C#", "Redes", "Servidores" ]
+    }
+  ],
+  "skillGroups": [
+    { "name": "Back-end", "skills": [ "C#", ".NET", "APIs REST", "Orientação a objetos", "SOLID", "Testes unitários" ] },
+    { "name": "Banco de dados", "skills": [ "SQL", "PostgreSQL", "SQL Server", "pgvector" ] },
+    { "name": "Dados e IA", "skills": [ "Python", "RAG", "Power BI", "Excel", "Visualização de dados" ] },
+    { "name": "Ferramentas e processo", "skills": [ "Git e GitHub", "Pull requests e code review", "CI/CD", "Docker", "Scrum", "Levantamento de requisitos" ] },
+    { "name": "Infraestrutura", "skills": [ "Redes", "Servidores", "Linux", "Suporte N2" ] },
+    { "name": "Sistemas ERP", "skills": [ "DevMaster ERP", "Linx Apollo" ] }
+  ],
+  "education": [
+    { "degree": "Pós-graduação em Ciência de Dados e Inteligência Artificial", "institution": "Anhanguera Educacional", "period": "jan/2025 – out/2025" },
+    { "degree": "Bacharelado em Ciência da Computação", "institution": "URI – Universidade Regional Integrada do Alto Uruguai e das Missões", "period": "fev/2021 – dez/2024" }
+  ],
+  "certifications": [
+    { "name": "Oracle AI Database Certified Foundations Associate (1Z0-1195-26)", "issuer": "Oracle", "date": "nov/2026" }
+  ],
+  "courses": [
+    "Administrador de TI no Azure (Microsoft)",
+    "Power BI e SQL",
+    "Redes de Computadores e HTML5 (Curso em Vídeo)"
+  ],
+  "languages": [
+    { "name": "Português", "level": "nativo" },
+    { "name": "Inglês", "level": "intermediário" }
+  ]
+}

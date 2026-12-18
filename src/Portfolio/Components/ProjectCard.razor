@@ -1,0 +1,51 @@
+<article class="project-card @(Project.Featured ? "featured" : "")">
+    <div class="project-body">
+        <p class="project-category">@Project.Category</p>
+        <h3>@Project.Title</h3>
+        <p class="project-summary">@Project.Summary</p>
+
+        @if (Project.Details.Count > 0)
+        {
+            <ul class="project-details">
+                @foreach (var detail in Project.Details)
+                {
+                    <li>@detail</li>
+                }
+            </ul>
+        }
+
+        <ul class="tags" aria-label="Tecnologias">
+            @foreach (var tech in Project.Stack)
+            {
+                <li>@tech</li>
+            }
+        </ul>
+
+        @if (Project.Links.Count > 0)
+        {
+            <div class="project-links">
+                @foreach (var link in Project.Links)
+                {
+                    <a href="@link.Url" target="_blank" rel="noopener">@link.Label <Icon Name="arrow" Size="16" /></a>
+                }
+            </div>
+        }
+    </div>
+
+    @if (Project.Metrics.Count > 0)
+    {
+        <dl class="project-metrics">
+            @foreach (var metric in Project.Metrics)
+            {
+                <div>
+                    <dt>@metric.Value</dt>
+                    <dd>@metric.Label</dd>
+                </div>
+            }
+        </dl>
+    }
+</article>
+
+@code {
+    [Parameter, EditorRequired] public Project Project { get; set; } = default!;
+}

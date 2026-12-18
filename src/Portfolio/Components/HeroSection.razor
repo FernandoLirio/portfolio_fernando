@@ -1,0 +1,52 @@
+<section id="inicio" class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Aberto a oportunidades</p>
+            <h1>@Profile.Name</h1>
+            <p class="hero-role">@Profile.Role</p>
+            <p class="hero-headline">@Profile.Headline</p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+                <a class="btn btn-ghost" href="@Profile.ResumeUrl" download>
+                    <Icon Name="download" /> Currículo em PDF
+                </a>
+            </div>
+
+            <ul class="hero-social" aria-label="Redes">
+                <li><a href="@Profile.GitHub" target="_blank" rel="noopener"><Icon Name="github" /> GitHub</a></li>
+                <li><a href="@Profile.LinkedIn" target="_blank" rel="noopener"><Icon Name="linkedin" /> LinkedIn</a></li>
+                <li><span class="muted"><Icon Name="pin" /> @Profile.Location</span></li>
+            </ul>
+        </div>
+
+        <figure class="code-card" aria-label="Resumo em formato de classe C#">
+            <div class="code-card-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>Fernando.cs</em>
+            </div>
+<pre><code><span class="k">public sealed class</span> <span class="t">Fernando</span> : <span class="t">IDeveloper</span>
+{
+    <span class="k">public string</span> Stack     =&gt; <span class="s">"C# · .NET · SQL"</span>;
+    <span class="k">public string</span> Foco      =&gt; <span class="s">"ERP, APIs e dados"</span>;
+    <span class="k">public int</span>    AnosEmTI  =&gt; <span class="n">7</span>;
+    <span class="k">public string</span> Estudando =&gt; <span class="s">"IA e Azure"</span>;
+    <span class="k">public bool</span>   Remoto    =&gt; <span class="k">true</span>;
+}</code></pre>
+        </figure>
+
+        <dl class="highlights">
+            @foreach (var metric in Profile.Highlights)
+            {
+                <div class="highlight">
+                    <dt>@metric.Value</dt>
+                    <dd>@metric.Label</dd>
+                </div>
+            }
+        </dl>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Profile Profile { get; set; } = default!;
+}

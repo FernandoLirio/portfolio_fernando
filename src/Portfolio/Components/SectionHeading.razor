@@ -1,0 +1,14 @@
+<div class="section-heading">
+    <span class="section-index" aria-hidden="true">@Index</span>
+    <h2>@Title</h2>
+    @if (!string.IsNullOrWhiteSpace(Subtitle))
+    {
+        <p>@Subtitle</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public string Index { get; set; } = "";
+}

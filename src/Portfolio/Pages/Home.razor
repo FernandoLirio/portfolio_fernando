@@ -1,0 +1,187 @@
+﻿@page "/"
+@inject IPortfolioService PortfolioService
+
+<PageTitle>Fernando Lirio Melo · Desenvolvedor C#/.NET</PageTitle>
+
+@if (_error is not null)
+{
+    <main class="container state-message">
+        <h1>Não foi possível carregar o portfólio</h1>
+        <p>Recarregue a página. Se o problema continuar, veja meu trabalho no <a href="https://github.com/FernandoLirio">GitHub</a>.</p>
+    </main>
+}
+else if (_content is null)
+{
+    <main class="container state-message" aria-busy="true">
+        <p>Carregando…</p>
+    </main>
+}
+else
+{
+    var profile = _content.Profile;
+
+    <SiteHeader Profile="profile" />
+
+    <main>
+        <HeroSection Profile="profile" />
+
+        <section id="sobre" class="section">
+            <div class="container about">
+                <SectionHeading Index="01" Title="Sobre mim" />
+                <div class="about-text">
+                    <p>@profile.Summary</p>
+                    <p class="muted">@profile.Availability</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos" class="section section-alt">
+            <div class="container">
+                <SectionHeading Index="02" Title="Projetos"
+                                Subtitle="Projetos pessoais com código aberto. O trabalho com ERP é de clientes e aparece na experiência." />
+                <div class="projects-grid">
+                    @foreach (var project in _content.Projects)
+                    {
+                        <ProjectCard Project="project" />
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="section">
+            <div class="container">
+                <SectionHeading Index="03" Title="Experiência" />
+                <ol class="timeline">
+                    @foreach (var job in _content.Experiences)
+                    {
+                        <li class="timeline-item">
+                            <div class="timeline-meta">
+                                <span>@job.Period</span>
+                                <span class="muted">@job.Location</span>
+                            </div>
+                            <div class="timeline-body">
+                                <h3>@job.Role <span class="at">· @job.Company</span></h3>
+                                <ul>
+                                    @foreach (var item in job.Highlights)
+                                    {
+                                        <li>@item</li>
+                                    }
+                                </ul>
+                                <ul class="tags" aria-label="Tecnologias">
+                                    @foreach (var tech in job.Stack)
+                                    {
+                                        <li>@tech</li>
+                                    }
+                                </ul>
+                            </div>
+                        </li>
+                    }
+                </ol>
+            </div>
+        </section>
+
+        <section id="competencias" class="section section-alt">
+            <div class="container">
+                <SectionHeading Index="04" Title="Competências" />
+                <div class="skills-grid">
+                    @foreach (var group in _content.SkillGroups)
+                    {
+                        <div class="skill-group">
+                            <h3>@group.Name</h3>
+                            <ul class="tags">
+                                @foreach (var skill in group.Skills)
+                                {
+                                    <li>@skill</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section id="formacao" class="section">
+            <div class="container">
+                <SectionHeading Index="05" Title="Formação e certificações" />
+                <div class="edu-grid">
+                    <div>
+                        <h3 class="col-title">Formação acadêmica</h3>
+                        <ul class="plain-list">
+                            @foreach (var edu in _content.Education)
+                            {
+                                <li>
+                                    <strong>@edu.Degree</strong>
+                                    <span>@edu.Institution</span>
+                                    <span class="muted">@edu.Period</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="col-title">Certificações</h3>
+                        <ul class="plain-list">
+                            @foreach (var cert in _content.Certifications)
+                            {
+                                <li>
+                                    <strong>@cert.Name</strong>
+                                    <span>@cert.Issuer</span>
+                                    <span class="muted">@cert.Date</span>
+                                </li>
+                            }
+                        </ul>
+                        <h3 class="col-title">Cursos</h3>
+                        <ul class="plain-list compact">
+                            @foreach (var course in _content.Courses)
+                            {
+                                <li>@course</li>
+                            }
+                        </ul>
+                        <h3 class="col-title">Idiomas</h3>
+                        <ul class="plain-list compact">
+                            @foreach (var lang in _content.Languages)
+                            {
+                                <li>@lang.Name: <span class="muted">@lang.Level</span></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="section contact">
+            <div class="container contact-inner">
+                <h2>Vamos conversar?</h2>
+                <p>Procuro vaga como desenvolvedor C#/.NET. Respondo rápido por e-mail ou LinkedIn.</p>
+                <div class="contact-actions">
+                    <a class="btn btn-primary" href="mailto:@profile.Email"><Icon Name="mail" /> @profile.Email</a>
+                    <a class="btn btn-ghost-light" href="@profile.LinkedIn" target="_blank" rel="noopener"><Icon Name="linkedin" /> LinkedIn</a>
+                    <a class="btn btn-ghost-light" href="@profile.GitHub" target="_blank" rel="noopener"><Icon Name="github" /> GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>© @DateTime.Now.Year @profile.Name</span>
+            <span class="muted">Feito com C# e Blazor WebAssembly</span>
+        </div>
+    </footer>
+}
+
+@code {
+    private PortfolioContent? _content;
+    private Exception? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _content = await PortfolioService.GetContentAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = ex;
+        }
+    }
+}
